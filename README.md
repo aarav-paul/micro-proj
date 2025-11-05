@@ -233,12 +233,44 @@ src/
 - **Docker** - Containerization
 - **Maven** - Build tool
 
+## 🐳 Docker Support
+
+### Running with Docker Compose (Recommended)
+
+```bash
+# Build and start all services (database + application)
+docker-compose up --build
+
+# Or run in detached mode
+docker-compose up -d --build
+
+# View logs
+docker-compose logs -f app
+
+# Stop services
+docker-compose down
+```
+
+The application will be available at `http://localhost:8080`
+
+### Building Docker Image Manually
+
+```bash
+# Build the image
+docker build -t book-api:latest .
+
+# Run the container (requires database)
+docker run -p 8080:8080 \
+  -e SPRING_DATASOURCE_URL=jdbc:postgresql://host.docker.internal:5433/demo \
+  book-api:latest
+```
+
 ## 📝 Project Phases
 
 - ✅ **Phase 1**: Install Tools
 - ✅ **Phase 2**: Build Simple Spring Boot REST API
 - ✅ **Phase 3**: Add Authentication & API Documentation (JWT, Swagger)
-- 🔄 **Phase 4**: Dockerize the Application
+- ✅ **Phase 4**: Dockerize the Application
 - ⏳ **Phase 5**: Deploy to AWS ECS
 - ⏳ **Phase 6**: CI/CD with Jenkins
 - ⏳ **Phase 7**: Kubernetes
@@ -254,6 +286,7 @@ src/
 ## 📖 Documentation
 
 - [PHASE3_GUIDE.md](PHASE3_GUIDE.md) - Complete Phase 3 implementation guide
+- [PHASE4_GUIDE.md](PHASE4_GUIDE.md) - Complete Phase 4 Docker guide
 - [QUICK_START.md](QUICK_START.md) - Quick start guide
 
 ## 🤝 Contributing
